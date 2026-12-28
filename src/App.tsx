@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import {
   BibleDataUnavailableError,
-  loadBible
+  loadBibles
 } from "./data/loadBible";
 import {
   DailyReadingsUnavailableError,
@@ -23,7 +23,10 @@ import { SavedVerses } from "./SavedVerses";
 import "./app.css";
 
 export function App() {
-  const [dataset, setDataset] = useState<BibleDataset | null>(null);
+  const [datasets, setDatasets] = useState<BibleDataset[] | null>(null);
+  const [selectedTranslationSource, setSelectedTranslationSource] = useState<
+    string | null
+  >(null);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [dailyReadings, setDailyReadings] =
     useState<USCCBDailyReadings | null>(null);
@@ -41,12 +44,18 @@ export function App() {
   const [chapterNumber, setChapterNumber] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [submittedQuery, setSubmittedQuery] = useState("");
+  const dataset =
+    datasets?.find(
+      (item) => item.translation.sourceUrl === selectedTranslationSource
+    ) ??
+    datasets?.[0] ??
+    null;
 
   useEffect(() => {
     let active = true;
-    loadBible()
+    loadBibles()
       .then((loaded) => {
-        if (active) setDataset(loaded);
+        if (active) setDatasets(loaded);
       })
       .catch((error: unknown) => {
         if (!active) return;
@@ -185,6 +194,16 @@ export function App() {
     setChapterNumber(null);
   }
 
+  function chooseTranslation(sourceUrl: string) {
+    setSelectedTranslationSource(sourceUrl);
+    setTestament("");
+    setCategory("");
+    setBookId("");
+    setChapterNumber(null);
+    setSearchQuery("");
+    setSubmittedQuery("");
+  }
+
   function chooseCategory(value: string) {
     setCategory(value);
     setBookId("");
@@ -246,6 +265,23 @@ export function App() {
         {dataset ? (
           <>
             <div className="selector-grid">
+              <label>
+                <span>Translation</span>
+                <select
+                  aria-label="Translation"
+                  value={dataset.translation.sourceUrl}
+                  onChange={(event) => chooseTranslation(event.target.value)}
+                >
+                  {datasets?.map((item) => (
+                    <option
+                      key={item.translation.sourceUrl}
+                      value={item.translation.sourceUrl}
+                    >
+                      {item.translation.name}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label>
                 <span>Testament</span>
                 <select
@@ -361,6 +397,14 @@ export function App() {
             )}
             <p className="attribution">
               {dataset.translation.name} · {dataset.translation.attribution}
+              {" "}
+              <a
+                href={dataset.translation.sourceUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Source
+              </a>
             </p>
           </>
         ) : (

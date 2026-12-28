@@ -17,9 +17,10 @@ export class InvalidBibleDataError extends Error {
 }
 
 export async function loadBible(
-  fetcher: typeof fetch = fetch
+  fetcher: typeof fetch = fetch,
+  dataUrl = "/data/bible.json"
 ): Promise<BibleDataset> {
-  const response = await fetcher("/data/bible.json");
+  const response = await fetcher(dataUrl);
   if (response.status === 404) throw new BibleDataUnavailableError();
   if (!response.ok) {
     throw new Error(`Could not load Bible data (HTTP ${response.status}).`);
@@ -31,4 +32,13 @@ export async function loadBible(
   const value: unknown = await response.json();
   if (!isBibleDataset(value)) throw new InvalidBibleDataError();
   return value;
+}
+
+export async function loadBibles(
+  fetcher: typeof fetch = fetch
+): Promise<BibleDataset[]> {
+  return Promise.all([
+    loadBible(fetcher),
+    loadBible(fetcher, "/data/bible-erv.json")
+  ]);
 }

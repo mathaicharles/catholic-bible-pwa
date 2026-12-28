@@ -1,0 +1,5 @@
+Bible text: English Revised Version (ERV)
+Source PDF: https://openbible.com/pdfs/erv.pdf
+HTML text source: https://openbible.com/erv/
+License: OpenBible.com states its hosted downloads are dedicated to the public domain / CC0: https://berean.bible/terms.htm
+Attribution: English Revised Version text from OpenBible.com.

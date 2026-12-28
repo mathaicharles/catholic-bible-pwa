@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import {
   BibleDataUnavailableError,
-  loadBible
+  loadBibles
 } from "./data/loadBible";
 import {
   DailyReadingsUnavailableError,
@@ -45,6 +45,25 @@ const readerFixture: BibleDataset = {
   ]
 };
 
+const ervReaderFixture: BibleDataset = {
+  ...readerFixture,
+  translation: {
+    ...readerFixture.translation,
+    name: "English Revised Version (ERV)",
+    sourceUrl: "https://openbible.com/pdfs/erv.pdf"
+  },
+  books: readerFixture.books.map((book) => ({
+    ...book,
+    chapters: book.chapters.map((chapter) => ({
+      ...chapter,
+      verses: chapter.verses.map((verse) => ({
+        ...verse,
+        text: "ERV fixture text."
+      }))
+    }))
+  }))
+};
+
 const usccbReadingsFixture: USCCBDailyReadings = {
   date: "2030-05-06",
   season: "Fixture season",
@@ -60,7 +79,9 @@ vi.mock("./data/loadBible", async (importOriginal) => {
   const actual = await importOriginal<typeof import("./data/loadBible")>();
   return {
     ...actual,
-    loadBible: vi.fn().mockRejectedValue(new actual.BibleDataUnavailableError())
+    loadBibles: vi
+      .fn()
+      .mockRejectedValue(new actual.BibleDataUnavailableError())
   };
 });
 
@@ -78,7 +99,7 @@ describe("reader shell", () => {
   beforeEach(() => {
     vi.clearAllMocks();
     localStorage.clear();
-    vi.mocked(loadBible).mockRejectedValue(new BibleDataUnavailableError());
+    vi.mocked(loadBibles).mockRejectedValue(new BibleDataUnavailableError());
     vi.mocked(loadUSCCBDailyReadings).mockRejectedValue(
       new DailyReadingsUnavailableError()
     );
@@ -101,7 +122,7 @@ describe("reader shell", () => {
   });
 
   it("navigates through testament, category, book and chapter to verses", async () => {
-    vi.mocked(loadBible).mockResolvedValue(readerFixture);
+    vi.mocked(loadBibles).mockResolvedValue([readerFixture, ervReaderFixture]);
     const user = userEvent.setup();
     render(<App />);
 
@@ -130,7 +151,7 @@ describe("reader shell", () => {
   });
 
   it("searches fixture text and presents the dataset-derived reference", async () => {
-    vi.mocked(loadBible).mockResolvedValue(readerFixture);
+    vi.mocked(loadBibles).mockResolvedValue([readerFixture, ervReaderFixture]);
     const user = userEvent.setup();
     render(<App />);
 
@@ -182,7 +203,7 @@ describe("reader shell", () => {
   });
 
   it("saves a bookmark, highlight, and private note on this device", async () => {
-    vi.mocked(loadBible).mockResolvedValue(readerFixture);
+    vi.mocked(loadBibles).mockResolvedValue([readerFixture, ervReaderFixture]);
     const user = userEvent.setup();
     render(<App />);
 
@@ -234,7 +255,7 @@ describe("reader shell", () => {
   });
 
   it("shares the selected verse through the native share API when available", async () => {
-    vi.mocked(loadBible).mockResolvedValue(readerFixture);
+    vi.mocked(loadBibles).mockResolvedValue([readerFixture, ervReaderFixture]);
     const share = vi.fn().mockResolvedValue(undefined);
     Object.defineProperty(navigator, "share", {
       configurable: true,
@@ -273,5 +294,37 @@ describe("reader shell", () => {
         })
       )
     );
+  });
+
+  it("switches the reader to the selected translation", async () => {
+    vi.mocked(loadBibles).mockResolvedValue([readerFixture, ervReaderFixture]);
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.selectOptions(
+      await screen.findByRole("combobox", { name: "Translation" }),
+      ervReaderFixture.translation.sourceUrl
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Testament" }),
+      "Fixture Testament"
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Category" }),
+      "Fixture Category"
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Book" }),
+      "fixture-book"
+    );
+    await user.selectOptions(
+      screen.getByRole("combobox", { name: "Chapter" }),
+      "7"
+    );
+
+    expect(await screen.findByText("ERV fixture text.")).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Source" })
+    ).toHaveAttribute("href", ervReaderFixture.translation.sourceUrl);
   });
 });

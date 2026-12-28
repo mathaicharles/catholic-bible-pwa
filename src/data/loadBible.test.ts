@@ -2,7 +2,8 @@ import { describe, expect, it, vi } from "vitest";
 import {
   BibleDataUnavailableError,
   InvalidBibleDataError,
-  loadBible
+  loadBible,
+  loadBibles
 } from "./loadBible";
 
 describe("loadBible", () => {
@@ -36,5 +37,31 @@ describe("loadBible", () => {
         )
       )
     ).rejects.toBeInstanceOf(InvalidBibleDataError);
+  });
+
+  it("loads both bundled translations", async () => {
+    const dataset = {
+      schemaVersion: 1,
+      translation: {
+        name: "Fixture",
+        sourceUrl: "https://example.test/source",
+        license: "Fixture license",
+        attribution: "Fixture attribution"
+      },
+      books: []
+    };
+    const fetcher = vi.fn(() =>
+      Promise.resolve(
+        new Response(JSON.stringify(dataset), {
+        status: 200,
+        headers: { "content-type": "application/json" }
+        })
+      )
+    );
+
+    await loadBibles(fetcher);
+
+    expect(fetcher).toHaveBeenNthCalledWith(1, "/data/bible.json");
+    expect(fetcher).toHaveBeenNthCalledWith(2, "/data/bible-erv.json");
   });
 });

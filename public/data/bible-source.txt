@@ -1,0 +1,5 @@
+Bible text: Douay-Rheims American Edition of 1899
+Source: https://ebible.org/details.php?id=engDRA
+Source archive: https://ebible.org/Scriptures/engDRA_usfm.zip
+eBible.org identifies this text as Public Domain and identifies the translation as the work of the English College, Douai.
+Attribution: Text and USFM source provided by eBible.org.

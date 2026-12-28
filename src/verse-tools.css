@@ -1,0 +1,103 @@
+.verse-tools {
+  margin: 8px 0 16px;
+}
+
+.verse-actions,
+.note-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.verse-actions button,
+.note-actions button {
+  min-height: 36px;
+  padding: 6px 10px;
+  border: 1px solid #c9d0c8;
+  border-radius: 9px;
+  background: transparent;
+  color: #315247;
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.verse-actions button[aria-pressed="true"] {
+  border-color: #b6a45e;
+  background: #f2edcc;
+  color: #463d1d;
+}
+
+.note-editor {
+  display: grid;
+  gap: 8px;
+  max-width: 520px;
+  margin-top: 12px;
+}
+
+.note-editor label {
+  color: #4b5a52;
+  font-size: 0.85rem;
+}
+
+.note-editor textarea {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #c9d0c8;
+  border-radius: 10px;
+  background: #fff;
+  color: #242d29;
+  font: inherit;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.note-editor textarea:focus-visible {
+  outline: 3px solid #a6c2b2;
+  outline-offset: 2px;
+}
+
+.note-actions {
+  margin-top: 2px;
+}
+
+.note-actions .secondary-button {
+  background: transparent;
+  color: #59665f;
+}
+
+.saved-note,
+.annotation-label,
+.share-status {
+  margin: 8px 0 0;
+  color: #59665f;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  white-space: pre-wrap;
+}
+
+@media (prefers-color-scheme: dark) {
+  .verse-actions button,
+  .note-actions button {
+    border-color: #536159;
+    color: #bbd0c2;
+  }
+
+  .verse-actions button[aria-pressed="true"] {
+    border-color: #8c7c53;
+    background: #413c2c;
+    color: #f1e4b7;
+  }
+
+  .note-editor label,
+  .saved-note,
+  .annotation-label,
+  .share-status {
+    color: #aab8ae;
+  }
+
+  .note-editor textarea {
+    border-color: #536159;
+    background: #19211d;
+    color: #e7e8e1;
+  }
+}

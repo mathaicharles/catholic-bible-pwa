@@ -50,8 +50,16 @@ select {
   border-radius: 15px;
   background: #315247;
   color: #f6f2e9;
-  font-family: Georgia, serif;
-  font-size: 32px;
+}
+
+.brand-mark svg {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.5;
 }
 
 .eyebrow {
@@ -292,9 +300,10 @@ select {
 }
 
 input[type="search"] {
-  border-color: #536159;
-  background: #19211d;
-  color: #e7e8e1;
+  border-color: #c9d0c8;
+  background: #fff;
+  color: #242d29;
+  color-scheme: light;
 }
 
 button {

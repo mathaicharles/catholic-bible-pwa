@@ -7,7 +7,7 @@ An installable, offline-first Catholic Bible reader built with React, TypeScript
 - Browse the Douay-Rheims American Edition or English Revised Version by testament, category, book, and chapter.
 - Search Scripture by words or references.
 - Bookmark and highlight verses, and add personal notes. These annotations stay in the browser's local storage.
-- View United States Catholic Mass reading references by date, with links to the full readings on the USCCB website.
+- View Catholic Mass reading references by date, with links to the full readings on the USCCB website.
 - Install the app as a progressive web app. Scripture is bundled with the app; daily reading references are fetched online and cached for offline use.
 
 ## Getting started

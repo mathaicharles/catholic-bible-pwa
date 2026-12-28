@@ -219,10 +219,12 @@ export function App() {
     <main className="app-shell">
       <header className="app-header">
         <div className="brand-mark" aria-hidden="true">
-          +
+          <svg viewBox="0 0 48 48" focusable="false">
+            <path d="M24 3v20M17 10h14" />
+            <path d="M6 22c6-3 12-2 18 1 6-3 12-4 18-1v17c-6-3-12-2-18 1-6-3-12-4-18-1zM24 23v17" />
+          </svg>
         </div>
         <div>
-          <p className="eyebrow">PERSONAL · OFFLINE-FIRST</p>
           <h1>Catholic Bible</h1>
         </div>
       </header>
@@ -232,7 +234,7 @@ export function App() {
           <p className="eyebrow">TODAY</p>
           <h2 id="daily-title">Mass Readings</h2>
         </div>
-        <p className="daily-calendar">United States calendar · USCCB</p>
+        <p className="daily-calendar">Calendar</p>
         <label className="date-picker">
           <span>Reading date</span>
           <input

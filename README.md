@@ -28,7 +28,20 @@ Vite prints the local development URL in the terminal.
 | `npm run dev` | Start the development server. |
 | `npm test` | Run the test suite. |
 | `npm run build` | Type-check and create the production build in `dist/`. |
+| `npm run mobile:assets` | Generate native app icons and splash screens from `assets/`. |
+| `npm run mobile:sync:android` | Build the web app and sync the Android project. |
+| `npm run mobile:sync:ios` | Build the web app and sync the iOS project (macOS). |
+| `npm run mobile:android` | Sync and open the Android project in Android Studio. |
+| `npm run mobile:ios` | Sync and open the iOS project in Xcode (macOS). |
 | `npm run data:import:dra -- <path-to-usfm-directory>` | Rebuild the bundled Bible data from an extracted Douay-Rheims USFM source directory. |
+
+## Native mobile builds
+
+Capacitor packages the React app for iOS and Android. The native projects are in `ios/` and `android/`. Install Android Studio with its SDK to run Android builds; iOS builds and signing require macOS with Xcode.
+
+After changing web code, run the matching platform sync command, then open the platform project with Android Studio or Xcode. The current app identifier is `com.mathaicharles.catholicbible`; choose the final identifier before publishing to app stores.
+
+The branded icon and splash source images are in `assets/`. Regenerate the Android and iOS native image resources with `npm run mobile:assets`.
 
 ## Scripture text
 

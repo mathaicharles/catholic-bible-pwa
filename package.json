@@ -6,15 +6,25 @@
   "scripts": {
     "dev": "vite --host 0.0.0.0",
     "build": "tsc -b && vite build",
+    "mobile:assets": "capacitor-assets generate --android --ios",
     "test": "vitest run",
+    "mobile:sync:android": "npm run build && cap sync android",
+    "mobile:sync:ios": "npm run build && cap sync ios",
+    "mobile:android": "npm run mobile:sync:android && cap open android",
+    "mobile:ios": "npm run mobile:sync:ios && cap open ios",
     "data:import:dra": "node scripts/import-dra.mjs"
   },
   "dependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/core": "^9.2.1",
+    "@capacitor/ios": "^9.2.1",
     "@vitejs/plugin-react": "^5.0.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
   },
   "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.1",
     "@testing-library/jest-dom": "^6.0.0",
     "@testing-library/react": "^16.0.0",
     "@testing-library/user-event": "^14.0.0",

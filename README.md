@@ -37,9 +37,26 @@ Vite prints the local development URL in the terminal.
 
 ## Native mobile builds
 
-Capacitor packages the React app for iOS and Android. The native projects are in `ios/` and `android/`. Install Android Studio with its SDK to run Android builds; iOS builds and signing require macOS with Xcode.
+Capacitor packages the React app for iOS and Android. The native projects are in `ios/` and `android/`.
 
-After changing web code, run the matching platform sync command, then open the platform project with Android Studio or Xcode. The current app identifier is `com.mathaicharles.catholicbible`; choose the final identifier before publishing to app stores.
+### Run the Android app
+
+Install Node.js and npm, then install Android Studio and its Android SDK. In the project folder, run:
+
+```sh
+npm install
+npm run mobile:android
+```
+
+This builds the web app, syncs it into the native Android project, and opens that project in Android Studio. Select an emulator or connected Android device and click **Run**. To use a physical device, enable Developer options and USB debugging first.
+
+If Capacitor cannot launch Android Studio, sync the project with `npm run mobile:sync:android`, then open the repository's `android/` folder manually in Android Studio.
+
+### Run the iOS app
+
+iOS builds and signing require macOS with Xcode. Run `npm run mobile:ios`, then select a simulator or connected device in Xcode and click **Run**.
+
+After changing web code, run the matching platform sync command before building. The current app identifier is `com.mathaicharles.catholicbible`; choose the final identifier before publishing to app stores.
 
 The branded icon and splash source images are in `assets/`. Regenerate the Android and iOS native image resources with `npm run mobile:assets`.
 
@@ -52,3 +69,7 @@ The English Revised Version (ERV) is also bundled as a selectable 66-book editio
 ## Privacy
 
 The app does not require an account. Bookmarks, highlights, and notes are stored in the browser on the device where they were created. Daily reading references are retrieved from an external feed and link to the USCCB for the full readings.
+
+## License and credits
+
+The project's original code and artwork are licensed under the MIT license; see [`LICENSE`](LICENSE). Third-party software, Bible text sources, and reading-reference attribution are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md) and retain their own licenses and terms.
